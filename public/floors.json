@@ -1,9 +1,40 @@
 {
   "floors": [
-    { "id": "hall",   "name": "Hall d'entrée",       "theme": "hall",   "locked": false },
-    { "id": "floor1", "name": "Égypte antique",       "theme": "egypt",  "locked": true,
-      "anchors": { "entry": [0, 0, -9.5], "guardian": [0.8, 0, -9.5], "relic": [0, 0, 5], "mirror": [7.7, 1.6, 1.5] } },
-    { "id": "floor2", "name": "Grèce antique",        "theme": "greece", "locked": true },
-    { "id": "floor3", "name": "Europe médiévale",     "theme": "europe", "locked": true }
+    {
+      "id": "hall",
+      "name": "Hall d'entrée",
+      "theme": "hall",
+      "locked": false
+    },
+    {
+      "id": "floor1",
+      "name": "Égypte antique",
+      "theme": "egypt",
+      "locked": true,
+      "guardian": "sphinx",
+      "relic": "ankh",
+      "anchors": {
+        "entry": [0, 0, -9.5],
+        "guardian": [0.8, 0, -9.5],
+        "relic": [0, 0, 5],
+        "mirror": [7.7, 1.6, 1.5]
+      }
+    },
+    {
+      "id": "floor2",
+      "name": "Grèce antique",
+      "theme": "greece",
+      "locked": true,
+      "guardian": "athena",
+      "relic": "laurel"
+    },
+    {
+      "id": "floor3",
+      "name": "Europe médiévale",
+      "theme": "europe",
+      "locked": true,
+      "guardian": "gargoyle",
+      "relic": "crystal-eye"
+    }
   ]
 }
