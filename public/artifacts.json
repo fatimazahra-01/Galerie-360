@@ -54,16 +54,17 @@
     "speech": [
       "Bello !",
       "Tu m'as réveillé..."
-    ]
+    ],
+    "floor": "floor1"
   },
   {
     "id": "vase-01",
     "title": "Hydrie d'apothicaire",
     "model": "/models/vase.glb",
     "position": [
-      -5,
+      1,
       0,
-      -3
+      -2
     ],
     "rotation": [
       0,
@@ -99,7 +100,8 @@
     "proximityTrigger": 2.5,
     "speech": [
       "BOO !"
-    ]
+    ],
+    "floor": "floor1"
   },
   {
     "id": "masque-01",
@@ -143,16 +145,17 @@
     "gag": "maskFollow",
     "proximityTrigger": 6,
     "maxYaw": 60,
-    "faceOffset": 0
+    "faceOffset": 0,
+    "floor": "floor1"
   },
   {
     "id": "epee-01",
     "title": "Sabre d'officier de dragons",
     "model": "/models/epee.glb",
     "position": [
-      -5,
+      1,
       0,
-      3
+      6
     ],
     "rotation": [
       0,
@@ -183,7 +186,8 @@
         ]
       ]
     },
-    "targetSize": 0.9
+    "targetSize": 0.9,
+    "floor": "floor1"
   },
   {
     "id": "sarcophage-01",
@@ -223,6 +227,267 @@
         ]
       ]
     },
-    "targetSize": 1.9
+    "targetSize": 1.9,
+    "floor": "floor1"
+  },
+  {
+    "id": "floor2-obj1",
+    "title": "À définir",
+    "model": "/models/floor2-obj1.glb",
+    "floor": "floor2",
+    "position": [
+      5,
+      0,
+      -5
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": 1,
+    "pedestalHeight": 1,
+    "pedestalSize": 0.9,
+    "vitrine": true,
+    "targetSize": 0.8,
+    "text": {
+      "period": "",
+      "story": "",
+      "facts": []
+    }
+  },
+  {
+    "id": "floor2-obj2",
+    "title": "À définir",
+    "model": "/models/floor2-obj2.glb",
+    "floor": "floor2",
+    "position": [
+      5,
+      0,
+      1
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": 1,
+    "pedestalHeight": 1,
+    "pedestalSize": 0.9,
+    "vitrine": true,
+    "targetSize": 0.8,
+    "text": {
+      "period": "",
+      "story": "",
+      "facts": []
+    }
+  },
+  {
+    "id": "floor2-obj3",
+    "title": "À définir",
+    "model": "/models/floor2-obj3.glb",
+    "floor": "floor2",
+    "position": [
+      5,
+      0,
+      7
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": 1,
+    "pedestalHeight": 1,
+    "pedestalSize": 0.9,
+    "vitrine": true,
+    "targetSize": 0.8,
+    "text": {
+      "period": "",
+      "story": "",
+      "facts": []
+    }
+  },
+  {
+    "id": "floor2-obj4",
+    "title": "À définir",
+    "model": "/models/floor2-obj4.glb",
+    "floor": "floor2",
+    "position": [
+      1,
+      0,
+      -3
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": 1,
+    "pedestalHeight": 1,
+    "pedestalSize": 0.9,
+    "vitrine": true,
+    "targetSize": 0.8,
+    "text": {
+      "period": "",
+      "story": "",
+      "facts": []
+    }
+  },
+  {
+    "id": "floor2-obj5",
+    "title": "À définir",
+    "model": "/models/floor2-obj5.glb",
+    "floor": "floor2",
+    "position": [
+      1,
+      0,
+      5
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": 1,
+    "pedestalHeight": 1,
+    "pedestalSize": 0.9,
+    "vitrine": true,
+    "targetSize": 0.8,
+    "text": {
+      "period": "",
+      "story": "",
+      "facts": []
+    }
+  },
+  {
+    "id": "floor3-obj1",
+    "title": "À définir",
+    "model": "/models/floor3-obj1.glb",
+    "floor": "floor3",
+    "position": [
+      5,
+      0,
+      -7
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": 1,
+    "pedestalHeight": 1,
+    "pedestalSize": 0.9,
+    "vitrine": true,
+    "targetSize": 0.8,
+    "text": {
+      "period": "",
+      "story": "",
+      "facts": []
+    }
+  },
+  {
+    "id": "floor3-obj2",
+    "title": "À définir",
+    "model": "/models/floor3-obj2.glb",
+    "floor": "floor3",
+    "position": [
+      5,
+      0,
+      -2
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": 1,
+    "pedestalHeight": 1,
+    "pedestalSize": 0.9,
+    "vitrine": true,
+    "targetSize": 0.8,
+    "text": {
+      "period": "",
+      "story": "",
+      "facts": []
+    }
+  },
+  {
+    "id": "floor3-obj3",
+    "title": "À définir",
+    "model": "/models/floor3-obj3.glb",
+    "floor": "floor3",
+    "position": [
+      5,
+      0,
+      3
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": 1,
+    "pedestalHeight": 1,
+    "pedestalSize": 0.9,
+    "vitrine": true,
+    "targetSize": 0.8,
+    "text": {
+      "period": "",
+      "story": "",
+      "facts": []
+    }
+  },
+  {
+    "id": "floor3-obj4",
+    "title": "À définir",
+    "model": "/models/floor3-obj4.glb",
+    "floor": "floor3",
+    "position": [
+      5,
+      0,
+      8
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": 1,
+    "pedestalHeight": 1,
+    "pedestalSize": 0.9,
+    "vitrine": true,
+    "targetSize": 0.8,
+    "text": {
+      "period": "",
+      "story": "",
+      "facts": []
+    }
+  },
+  {
+    "id": "floor3-obj5",
+    "title": "À définir",
+    "model": "/models/floor3-obj5.glb",
+    "floor": "floor3",
+    "position": [
+      -5,
+      0,
+      5
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": 1,
+    "pedestalHeight": 1,
+    "pedestalSize": 0.9,
+    "vitrine": true,
+    "targetSize": 0.8,
+    "text": {
+      "period": "",
+      "story": "",
+      "facts": []
+    }
   }
 ]
