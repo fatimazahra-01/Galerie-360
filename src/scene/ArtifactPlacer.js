@@ -3,6 +3,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { createSpot, MAX_SHADOW_LIGHTS } from './Lights.js';
 import { normalizeModel } from '../objects/normalizeModel.js';
+import { makeRelic } from '../objects/ProceduralRelics.js';
 
 export class ArtifactPlacer {
   constructor(scene, world, loadingManager) {
@@ -41,7 +42,7 @@ export class ArtifactPlacer {
     root.rotation.set(rx, ry, rz);
     root.scale.setScalar(artifact.scale ?? 1);
 
-    // 3. Modèle GLB (placeholder si introuvable)
+    // 3. Modèle GLB (relique procédurale si type relic sans GLB, sinon placeholder)
     let model;
     let animations = [];
     let isPlaceholder = false;
@@ -50,9 +51,14 @@ export class ArtifactPlacer {
       model = gltf.scene;
       animations = gltf.animations ?? [];
     } catch (error) {
-      console.warn(`[${artifact.id}] modèle introuvable (${artifact.model}) → placeholder`);
-      model = this._placeholder();
-      isPlaceholder = true;
+      const proc = artifact.relicId ? makeRelic(artifact.relicId) : null;
+      if (proc) {
+        model = proc;
+      } else {
+        console.warn(`[${artifact.id}] modèle introuvable (${artifact.model}) → placeholder`);
+        model = this._placeholder();
+        isPlaceholder = true;
+      }
     }
 
     if (!isPlaceholder && artifact.targetSize) {

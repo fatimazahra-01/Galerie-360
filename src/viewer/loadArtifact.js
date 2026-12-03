@@ -1,11 +1,15 @@
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
+import { makeRelic } from '../objects/ProceduralRelics.js';
 
 const draco = new DRACOLoader();
 draco.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.7/');
 const loader = new GLTFLoader();
 loader.setDRACOLoader(draco);
+
+// Chargement direct, sans cache (gardiens : ils restent en mémoire toute la partie)
+export const loadGLB = (url) => loader.loadAsync(url);
 
 const MAX_CACHED = 3;
 const cache = new Map(); // id -> { promise }  (ordre = récence)
@@ -45,7 +49,14 @@ export function preloadArtifact(artifact) {
 
 // Retourne { object, animations } : un clone indépendant, prêt à ajouter à une scène
 export async function loadArtifact(artifact) {
-  const gltf = await getEntry(artifact).promise;
+  let gltf;
+  try {
+    gltf = await getEntry(artifact).promise;
+  } catch (err) {
+    const proc = artifact.relicId ? makeRelic(artifact.relicId) : null;
+    if (proc) return { object: proc, animations: [] };
+    throw err;
+  }
   const object = SkeletonUtils.clone(gltf.scene);
   object.traverse((o) => {
     if (!o.isMesh) return;

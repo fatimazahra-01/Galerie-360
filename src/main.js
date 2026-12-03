@@ -1,5 +1,4 @@
 // main.js v3 — adapté à VOTRE main.js (loader, initUI, ActorManager, ArtifactViewer, CameraTransition, pauseRender conservés).
-// Lignes changées : Room → World, addBaseLights supprimé (World crée l'éclairage), Navigation/Interaction nouvelles signatures.
 import * as THREE from 'three';
 import { SceneManager } from './scene/SceneManager.js';
 import { World } from './scene/World.js';
@@ -10,8 +9,14 @@ import { CameraTransition } from './scene/CameraTransition.js';
 import { TouchControls, isTouchDevice } from './scene/TouchControls.js';
 import { Hud } from './scene/Hud.js';
 import { ActorManager } from './objects/ActorManager.js';
+import { GuardianManager } from './objects/GuardianManager.js';
+import { JumpscareManager } from './objects/JumpscareManager.js';
+import { GhostManager } from './objects/GhostManager.js';
+import { RelicManager } from './objects/RelicManager.js';
+import { FloorLoader } from './objects/FloorLoader.js';
 import { ArtifactViewer } from './viewer/ArtifactViewer.js';
 import { preloadArtifact } from './viewer/loadArtifact.js';
+import { on } from './scene/bus.js';
 import { initUI } from './ui/ui.js';
 
 const canvas = document.getElementById('scene-canvas');
@@ -36,19 +41,44 @@ async function boot() {
   // 1) le monde (extérieur + étages) à la place de Room
   const floorsCfg = await (await fetch('/floors.json')).json();
   const world = new World(sm.scene, sm.camera, sm.renderer).build(floorsCfg);
+  const jumpscares = new JumpscareManager(sm.scene, sm.camera);
 
-  // 2) navigation (même nom, nouvelles options)
+  // 2) navigation (même nom, nouvelles options + secousse jumpscare)
   const navigation = new Navigation(sm.camera, canvas, {
-    getColliders: world.getColliders, groundAt: world.groundAt, getShake: world.getShake, touch
+    getColliders: world.getColliders,
+    groundAt: world.groundAt,
+    getShake: () => world.getShake() + jumpscares.shake,
+    touch
   });
   world.attach(navigation);
   if (touch) new TouchControls(navigation);
 
-  // 3) artefacts : le placer reçoit `world` à la place de `room` (patch Placement.js dans ArtifactPlacer)
+  // 3) artefacts, gardiens, fantômes et reliques (chargement par étage via FloorLoader)
   const placer = new ArtifactPlacer(sm.scene, world, loadingManager);
   const transition = new CameraTransition(sm.camera, navigation);
   const actors = new ActorManager(sm.scene, sm.camera);
+  const guardians = new GuardianManager(sm.scene, sm.camera, world);
+  const ghosts = new GhostManager(sm.scene, sm.camera, world);
+  const relics = new RelicManager(placer);
+
   let artifactsData = [];                 // (gardé pour compatibilité)
+  const getArtifacts = async () => {
+    if (artifactsData.length) return artifactsData;
+    const r = await fetch('/artifacts.json');
+    if (!r.ok) throw new Error('artifacts.json introuvable');
+    artifactsData = await r.json();
+    return artifactsData;
+  };
+
+  const floorLoader = new FloorLoader({
+    world,
+    placer,
+    actors,
+    guardians,
+    ghosts,
+    relics,
+    getArtifacts
+  });
 
   function selectArtifact(artifact) {
     if (state.inArtifact) return;
@@ -64,8 +94,10 @@ async function boot() {
 
   const interaction = new Interaction(sm.camera, canvas, navigation, {
     getArtifacts: () => placer.roots.filter((r) => r.parent?.visible),   // artefacts des étages visibles
-    getActions: world.getActions, getOccluders: world.getOccluders,
-    onSelect: selectArtifact, resolveArtifact: (id) => placer.getArtifact(id)
+    getActions: world.getActions,
+    getOccluders: world.getOccluders,
+    onSelect: selectArtifact,
+    resolveArtifact: (id) => placer.getArtifact(id)
   });
 
   // surbrillance au survol
@@ -77,14 +109,22 @@ async function boot() {
   });
 
   try {
-    const r = await fetch('/artifacts.json');
-    if (!r.ok) throw new Error('artifacts.json introuvable');
-    artifactsData = await r.json();
-    await placer.load(artifactsData);
+    await floorLoader.ensure('hall');
     interaction.refreshTargets();
-    actors.init(placer);
-  } catch (e) { console.error('Erreur de chargement des artefacts :', e); }
+  } catch (e) { console.error('Erreur de chargement initial :', e); }
   hideLoader();
+
+  // Retour au hall après 3 échecs d'énigme (jumpscare final)
+  on('jumpscare:end', (d) => {
+    if (d?.sendToHall) {
+      world.restart?.();
+      const s = world.spawn;
+      if (s) {
+        navigation.teleport(s.x, s.y, s.z);
+        navigation.setYaw(0);
+      }
+    }
+  });
 
   // 4) démarrage : on apparaît DEVANT la grille, face au musée
   const start = () => {
@@ -114,8 +154,12 @@ async function boot() {
   const clock = new THREE.Clock();
   sm.renderer.setAnimationLoop(() => {
     const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+    jumpscares.update();
     if (sm.pauseRender) return;
     actors.update(dt);
+    guardians.update(dt, t);
+    ghosts.update(dt, t);
+    relics.update(dt, t);
     navigation.update(dt);
     world.update(t, dt);
     interaction.enabled = navigation.isLocked && !state.inArtifact;
@@ -127,6 +171,13 @@ async function boot() {
     sm.pauseRender = false;
     transition.zoomBack(() => { state.inArtifact = false; navigation.setEnabled(true); });   // le visiteur reclique pour reprendre la main
   });
-  window.world = world; window.nav = navigation;
+  window.world = world;
+  window.nav = navigation;
+  window.actors = actors;
+  window.guardians = guardians;
+  window.ghosts = ghosts;
+  window.relics = relics;
+  window.jumpscares = jumpscares;
+  window.placer = placer;
 }
 boot().catch((e) => { console.error('Erreur au démarrage :', e); hideLoader(); });

@@ -101,7 +101,7 @@
     "speech": [
       "BOO !"
     ],
-    "floor": "floor1"
+    "floor": "floor2"
   },
   {
     "id": "masque-01",
@@ -153,9 +153,9 @@
     "title": "Sabre d'officier de dragons",
     "model": "/models/epee.glb",
     "position": [
-      1,
+      5,
       0,
-      6
+      -2
     ],
     "rotation": [
       0,
@@ -187,7 +187,7 @@
       ]
     },
     "targetSize": 0.9,
-    "floor": "floor1"
+    "floor": "floor3"
   },
   {
     "id": "sarcophage-01",
@@ -232,7 +232,7 @@
   },
   {
     "id": "floor2-obj1",
-    "title": "À définir",
+    "title": "Casque spartiate",
     "model": "/models/floor2-obj1.glb",
     "floor": "floor2",
     "position": [
@@ -249,16 +249,16 @@
     "pedestalHeight": 1,
     "pedestalSize": 0.9,
     "vitrine": true,
-    "targetSize": 0.8,
+    "targetSize": 0.65,
     "text": {
-      "period": "",
+      "period": "Grèce antique",
       "story": "",
       "facts": []
     }
   },
   {
     "id": "floor2-obj2",
-    "title": "À définir",
+    "title": "Artefact grec II",
     "model": "/models/floor2-obj2.glb",
     "floor": "floor2",
     "position": [
@@ -277,14 +277,14 @@
     "vitrine": true,
     "targetSize": 0.8,
     "text": {
-      "period": "",
+      "period": "Grèce antique",
       "story": "",
       "facts": []
     }
   },
   {
     "id": "floor2-obj3",
-    "title": "À définir",
+    "title": "Vase grec ancien",
     "model": "/models/floor2-obj3.glb",
     "floor": "floor2",
     "position": [
@@ -301,68 +301,16 @@
     "pedestalHeight": 1,
     "pedestalSize": 0.9,
     "vitrine": true,
-    "targetSize": 0.8,
+    "targetSize": 0.7,
     "text": {
-      "period": "",
-      "story": "",
-      "facts": []
-    }
-  },
-  {
-    "id": "floor2-obj4",
-    "title": "À définir",
-    "model": "/models/floor2-obj4.glb",
-    "floor": "floor2",
-    "position": [
-      1,
-      0,
-      -3
-    ],
-    "rotation": [
-      0,
-      0,
-      0
-    ],
-    "scale": 1,
-    "pedestalHeight": 1,
-    "pedestalSize": 0.9,
-    "vitrine": true,
-    "targetSize": 0.8,
-    "text": {
-      "period": "",
-      "story": "",
-      "facts": []
-    }
-  },
-  {
-    "id": "floor2-obj5",
-    "title": "À définir",
-    "model": "/models/floor2-obj5.glb",
-    "floor": "floor2",
-    "position": [
-      1,
-      0,
-      5
-    ],
-    "rotation": [
-      0,
-      0,
-      0
-    ],
-    "scale": 1,
-    "pedestalHeight": 1,
-    "pedestalSize": 0.9,
-    "vitrine": true,
-    "targetSize": 0.8,
-    "text": {
-      "period": "",
+      "period": "Grèce antique",
       "story": "",
       "facts": []
     }
   },
   {
     "id": "floor3-obj1",
-    "title": "À définir",
+    "title": "Armure de chevalier",
     "model": "/models/floor3-obj1.glb",
     "floor": "floor3",
     "position": [
@@ -379,20 +327,20 @@
     "pedestalHeight": 1,
     "pedestalSize": 0.9,
     "vitrine": true,
-    "targetSize": 0.8,
+    "targetSize": 1.1,
     "text": {
-      "period": "",
+      "period": "Europe médiévale",
       "story": "",
       "facts": []
     }
   },
   {
     "id": "floor3-obj2",
-    "title": "À définir",
+    "title": "Sculpture européenne",
     "model": "/models/floor3-obj2.glb",
     "floor": "floor3",
     "position": [
-      5,
+      1,
       0,
       -2
     ],
@@ -405,16 +353,16 @@
     "pedestalHeight": 1,
     "pedestalSize": 0.9,
     "vitrine": true,
-    "targetSize": 0.8,
+    "targetSize": 0.85,
     "text": {
-      "period": "",
+      "period": "Europe",
       "story": "",
       "facts": []
     }
   },
   {
     "id": "floor3-obj3",
-    "title": "À définir",
+    "title": "Horloge ancienne",
     "model": "/models/floor3-obj3.glb",
     "floor": "floor3",
     "position": [
@@ -431,46 +379,22 @@
     "pedestalHeight": 1,
     "pedestalSize": 0.9,
     "vitrine": true,
-    "targetSize": 0.8,
+    "targetSize": 0.75,
     "text": {
-      "period": "",
+      "period": "Europe",
       "story": "",
       "facts": []
     }
   },
   {
-    "id": "floor3-obj4",
-    "title": "À définir",
-    "model": "/models/floor3-obj4.glb",
-    "floor": "floor3",
+    "id": "relic-ankh",
+    "type": "relic",
+    "relicId": "ankh",
+    "floor": "floor1",
+    "title": "L'Ankh doré",
+    "model": "/models/relics/ankh.glb",
     "position": [
-      5,
       0,
-      8
-    ],
-    "rotation": [
-      0,
-      0,
-      0
-    ],
-    "scale": 1,
-    "pedestalHeight": 1,
-    "pedestalSize": 0.9,
-    "vitrine": true,
-    "targetSize": 0.8,
-    "text": {
-      "period": "",
-      "story": "",
-      "facts": []
-    }
-  },
-  {
-    "id": "floor3-obj5",
-    "title": "À définir",
-    "model": "/models/floor3-obj5.glb",
-    "floor": "floor3",
-    "position": [
-      -5,
       0,
       5
     ],
@@ -481,12 +405,71 @@
     ],
     "scale": 1,
     "pedestalHeight": 1,
-    "pedestalSize": 0.9,
-    "vitrine": true,
-    "targetSize": 0.8,
+    "pedestalSize": 0.8,
+    "vitrine": false,
+    "targetSize": 0.45,
+    "yOffset": 0.1,
     "text": {
-      "period": "",
-      "story": "",
+      "period": "Relique · Égypte antique",
+      "story": "Le symbole de la vie éternelle. (texte à écrire par C)",
+      "facts": []
+    }
+  },
+  {
+    "id": "relic-laurel",
+    "type": "relic",
+    "relicId": "laurel",
+    "floor": "floor2",
+    "title": "Couronne de laurier",
+    "model": "/models/relics/laurel.glb",
+    "position": [
+      0,
+      0,
+      5
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": 1,
+    "pedestalHeight": 1,
+    "pedestalSize": 0.8,
+    "vitrine": false,
+    "targetSize": 0.5,
+    "yOffset": 0.1,
+    "text": {
+      "period": "Relique · Grèce antique",
+      "story": "La récompense des vainqueurs. (texte à écrire par C)",
+      "facts": []
+    }
+  },
+  {
+    "id": "relic-crystal-eye",
+    "type": "relic",
+    "relicId": "crystal-eye",
+    "floor": "floor3",
+    "title": "Œil de cristal",
+    "model": "/models/relics/crystal-eye.glb",
+    "position": [
+      0,
+      0,
+      5
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": 1,
+    "pedestalHeight": 1,
+    "pedestalSize": 0.8,
+    "vitrine": false,
+    "targetSize": 0.4,
+    "yOffset": 0.1,
+    "text": {
+      "period": "Relique · Europe",
+      "story": "Un œil qui voit tout. (texte à écrire par C)",
       "facts": []
     }
   }
