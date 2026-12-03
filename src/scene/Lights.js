@@ -1,28 +1,51 @@
+// MODIFIÉ (v2 → v3) : même fichier, mais les lumières sont maintenant rattachées à un étage (Floor)
+// pour pouvoir n'allumer que l'étage actuel (budget de lumières / ombres).
 import * as THREE from 'three';
 
-export const MAX_SHADOW_LIGHTS = 4; // max 3-4 lumières avec ombres (performance)
+export const MAX_SHADOW_LIGHTS = 3;   // 3 spots avec ombres max par étage (consigne : 3-4)
 
+/** Compatibilité v2 : lumière ambiante très faible + hémisphère. Renvoie aussi un petit pilote. */
 export function addBaseLights(scene) {
-  scene.add(new THREE.AmbientLight(0xffffff, 0.15));
-  scene.add(new THREE.HemisphereLight(0xfff1dd, 0x1a1a24, 0.35));
+  const ambient = new THREE.AmbientLight(0x303048, 0.35);
+  const hemi = new THREE.HemisphereLight(0x5a6a9a, 0x1a1410, 0.25);
+  scene.add(ambient, hemi);
+  return { ambient, hemi };
 }
 
-// Un SpotLight par objet (effet musée)
-export function createSpot(scene, center, castShadow) {
-  const spot = new THREE.SpotLight(0xfff2dd, 60, 0, Math.PI / 7, 0.6, 2);
-  spot.position.set(center.x, 4.8, center.z + 1.2);
-  spot.target.position.copy(center);
-  spot.castShadow = castShadow;
+/** Rig global : ambiance + hémisphère, réglables selon l'endroit (extérieur nuit / étage / aube). */
+export function createRig(scene) {
+  const { ambient, hemi } = addBaseLights(scene);
+  return {
+    ambient, hemi,
+    set({ ambientColor, ambientIntensity, skyColor, groundColor, hemiIntensity } = {}) {
+      if (ambientColor !== undefined) ambient.color.set(ambientColor);
+      if (ambientIntensity !== undefined) ambient.intensity = ambientIntensity;
+      if (skyColor !== undefined) hemi.color.set(skyColor);
+      if (groundColor !== undefined) hemi.groundColor.set(groundColor);
+      if (hemiIntensity !== undefined) hemi.intensity = hemiIntensity;
+    }
+  };
+}
 
-  if (castShadow) {
-    spot.shadow.mapSize.set(1024, 1024);
-    spot.shadow.bias = -0.0005;
-    spot.shadow.normalBias = 0.02;
-    spot.shadow.camera.near = 1;
-    spot.shadow.camera.far = 10;
-  }
-
-  scene.add(spot);
-  scene.add(spot.target);
+/**
+ * Un spot « musée » au-dessus d'un objet. `center` est en coordonnées LOCALES à l'étage
+ * ({x,y,z} = position de l'objet dans floor.group). L'ombre n'est réellement activée que si
+ * l'étage est actif et si le quota MAX_SHADOW_LIGHTS n'est pas dépassé (géré par Floor.setActive).
+ */
+export function createSpot(floor, center, castShadow = false, opts = {}) {
+  const c = Array.isArray(center) ? { x: center[0], y: center[1], z: center[2] } : center;
+  const spot = new THREE.SpotLight(
+    opts.color ?? 0xfff1d6, opts.intensity ?? 55, opts.distance ?? 11,
+    opts.angle ?? 0.42, opts.penumbra ?? 0.65, opts.decay ?? 1.6
+  );
+  spot.position.set(c.x, floor.height - 0.35, c.z);
+  spot.target.position.set(c.x, c.y ?? 0, c.z);
+  spot.userData.wantsShadow = castShadow;
+  spot.shadow.mapSize.set(512, 512);
+  spot.shadow.bias = -0.0004;
+  spot.shadow.radius = 4;
+  spot.shadow.camera.near = 0.5;
+  spot.shadow.camera.far = 9;
+  floor.addSpot(spot);
   return spot;
 }

@@ -1,105 +1,122 @@
+// MODIFIÉ (v2 → v3) : même rôle (PointerLockControls + WASD + collisions), mais :
+//  - collisions fournies par World (liste filtrée par étage, rectangles + cercle joueur)
+//  - hauteur du sol variable (marches de l'entrée, étages)
+//  - head bob + secousse (ascenseur), joystick tactile, mode « porté » (escalator)
 import * as THREE from 'three';
-import { PointerLockControls } from 'three/addons/controls/PointerLockControls.js';
+import { PointerLockControls } from 'three/examples/jsm/controls/PointerLockControls.js';
+import gsap from 'gsap';
+import { LAYOUT } from './Layout.js';
+import { emit, on } from './bus.js';
+
+const RADIUS = 0.35;
 
 export class Navigation {
-  constructor(camera, domElement, room) {
-    this.camera = camera;
-    this.room = room;
+  constructor(camera, domElement, { getColliders = () => [], groundAt = () => 0, getShake = () => 0, touch = false } = {}) {
+    this.camera = camera; this.dom = domElement;
+    this.getColliders = getColliders; this.groundAt = groundAt; this.getShake = getShake;
+    this.touch = touch;
     this.controls = new PointerLockControls(camera, domElement);
-
-    this.enabled = true;
-    this.eyeHeight = 1.7;
-    this.playerRadius = 0.35;
-    this.speed = 3;            // m/s
-    this.sprintMultiplier = 1.8;
-    this.damping = 8;          // plus grand = arrêt plus rapide
-
-    this.velocity = new THREE.Vector2(); // x = droite, y = avant
-    this._dir = new THREE.Vector2();
-    this.keys = { forward: false, backward: false, left: false, right: false, sprint: false };
-
-    this._bindKeys();
-    this.controls.addEventListener('unlock', () => this._resetKeys());
+    this.pos = new THREE.Vector3(0, 0, 0);          // position des PIEDS (monde)
+    this.input = { x: 0, y: 0 };                    // joystick : x droite, y avant
+    this.keys = new Set();
+    this.enabled = false;                           // actif quand le jeu a démarré et qu'aucun overlay n'est ouvert
+    this.carried = false; this.frozen = false;                           // vrai pendant l'escalator
+    this.sprint = 1.7; this.speed = 2.6;
+    this.phase = 0; this._bobAmp = 0; this._yaw = 0; this._pitch = 0;
+    this.level = 0;
+    this._f = new THREE.Vector3(); this._r = new THREE.Vector3();
+    this._bind();
+    this.controls.addEventListener('lock', () => emit('player:lock'));
+    this.controls.addEventListener('unlock', () => emit('player:unlock'));
+    // fin d'une fiche artefact : on reprend la main
+    this.offs = [
+      on('artifact:select', () => this.setEnabled(false)),
+      on('artifact:close', () => { this.setEnabled(true); this.relock(); }),
+      on('game:over', () => this.setEnabled(false)),
+    ];
   }
 
-  get isLocked() {
-    return this.controls.isLocked;
+  _bind() {
+    const map = { KeyW: 'f', KeyZ: 'f', ArrowUp: 'f', KeyS: 'b', ArrowDown: 'b', KeyA: 'l', KeyQ: 'l', ArrowLeft: 'l', KeyD: 'r', ArrowRight: 'r', ShiftLeft: 'sp', ShiftRight: 'sp' };
+    addEventListener('keydown', (e) => { if (map[e.code]) this.keys.add(map[e.code]); });
+    addEventListener('keyup', (e) => { if (map[e.code]) this.keys.delete(map[e.code]); });
+    addEventListener('blur', () => this.keys.clear());
   }
 
-  lock() {
-    this.controls.lock();
+  setEnabled(v) { this.enabled = v; if (!v) { this.keys.clear(); this.input.x = this.input.y = 0; if (this.controls.isLocked) this.controls.unlock(); } }
+  lock() { this.frozen = false; if (!this.touch) this.controls.lock(); }
+  /** Compat. v2 : libère la souris ET gèle la caméra (le zoom CameraTransition prend la main). */
+  unlock() { this.frozen = true; this.keys.clear(); this.input.x = this.input.y = 0; if (this.controls.isLocked) this.controls.unlock(); }
+  get isLocked() { return this.locked; }
+  /** Pointer lock re-demandé après une fiche : si le navigateur refuse (pas de geste utilisateur), un clic suffit. */
+  relock() {
+    if (this.touch) return;
+    try { this.controls.lock(); } catch (e) { /* ignoré */ }
+    const once = () => { if (this.enabled && !this.controls.isLocked) this.controls.lock(); this.dom.removeEventListener('click', once); };
+    this.dom.addEventListener('click', once);
+  }
+  get locked() { return this.touch || this.controls.isLocked; }
+
+  /** Regard : utilisé par le tactile (dx, dy en pixels). */
+  look(dx, dy) {
+    const e = new THREE.Euler(0, 0, 0, 'YXZ'); e.setFromQuaternion(this.camera.quaternion);
+    e.y -= dx * 0.0035; e.x = THREE.MathUtils.clamp(e.x - dy * 0.0035, -1.35, 1.35);
+    this.camera.quaternion.setFromEuler(e);
   }
 
-  unlock() {
-    this.controls.unlock();
-  }
+  // ---- placement
+  teleport(x, y, z) { this.pos.set(x, y, z); if (this.levelAt) this.level = this.levelAt(y); this._sync(0); }
+  setYaw(rad) { const e = new THREE.Euler(0, rad, 0, 'YXZ'); this.camera.quaternion.setFromEuler(e); }
+  glideTo(x, y, z, d = 0.5) { gsap.to(this.pos, { x, y, z, duration: d, ease: 'power2.inOut' }); }
 
-  // e.code = touche physique : sur AZERTY, "Z" = KeyW et "Q" = KeyA, donc ZQSD fonctionne
-  _setKey(code, value) {
-    switch (code) {
-      case 'KeyW': case 'ArrowUp': this.keys.forward = value; break;
-      case 'KeyS': case 'ArrowDown': this.keys.backward = value; break;
-      case 'KeyA': case 'ArrowLeft': this.keys.left = value; break;
-      case 'KeyD': case 'ArrowRight': this.keys.right = value; break;
-      case 'ShiftLeft': case 'ShiftRight': this.keys.sprint = value; break;
+  _blocked(x, z) {
+    for (const c of this.getColliders(this.level)) {
+      if (c.enabled === false) continue;
+      const nx = Math.max(c.x0, Math.min(x, c.x1)), nz = Math.max(c.z0, Math.min(z, c.z1));
+      const dx = x - nx, dz = z - nz;
+      if (dx * dx + dz * dz < RADIUS * RADIUS) return true;
     }
-  }
-
-  _bindKeys() {
-    window.addEventListener('keydown', (e) => this._setKey(e.code, true));
-    window.addEventListener('keyup', (e) => this._setKey(e.code, false));
-    window.addEventListener('blur', () => this._resetKeys());
-  }
-
-  _resetKeys() {
-    Object.keys(this.keys).forEach((k) => (this.keys[k] = false));
-  }
-
-  // Limites de la salle + cercles de collision (socles, colonnes)
-  constrain(position) {
-    const { width, depth } = this.room.size;
-    const hx = width / 2 - this.playerRadius;
-    const hz = depth / 2 - this.playerRadius;
-    position.x = THREE.MathUtils.clamp(position.x, -hx, hx);
-    position.z = THREE.MathUtils.clamp(position.z, -hz, hz);
-
-    for (const c of this.room.colliders) {
-      const dx = position.x - c.x;
-      const dz = position.z - c.z;
-      const min = c.r + this.playerRadius;
-      const d2 = dx * dx + dz * dz;
-      if (d2 < min * min) {
-        const d = Math.sqrt(d2) || 0.0001;
-        position.x = c.x + (dx / d) * min;
-        position.z = c.z + (dz / d) * min;
-      }
-    }
+    return false;
   }
 
   update(dt) {
-    if (!this.enabled || !this.controls.isLocked) {
-      this.velocity.set(0, 0);
-      return;
+    if (this.frozen) return;
+    dt = Math.min(dt, 0.05);
+    let moved = 0;
+    if (this.enabled && !this.carried && this.locked) {
+      let ix = this.input.x, iy = this.input.y;
+      if (this.keys.has('f')) iy += 1; if (this.keys.has('b')) iy -= 1;
+      if (this.keys.has('r')) ix += 1; if (this.keys.has('l')) ix -= 1;
+      const len = Math.hypot(ix, iy);
+      if (len > 0.01) {
+        if (len > 1) { ix /= len; iy /= len; }
+        this.camera.getWorldDirection(this._f); this._f.y = 0; this._f.normalize();
+        this._r.set(-this._f.z, 0, this._f.x);
+        const v = this.speed * (this.keys.has('sp') ? this.sprint : 1) * dt;
+        const dx = (this._f.x * iy + this._r.x * ix) * v, dz = (this._f.z * iy + this._r.z * ix) * v;
+        // déplacements séparés par axe : on glisse le long des murs au lieu de s'arrêter net
+        if (!this._blocked(this.pos.x + dx, this.pos.z)) this.pos.x += dx;
+        if (!this._blocked(this.pos.x, this.pos.z + dz)) this.pos.z += dz;
+        moved = Math.hypot(dx, dz);
+      }
+      // hauteur du sol (marches, étages)
+      const gy = this.groundAt(this.pos.x, this.pos.z, this.level);
+      this.pos.y += (gy - this.pos.y) * Math.min(1, dt * 14);
     }
-
-    const accel = this.damping * this.speed * (this.keys.sprint ? this.sprintMultiplier : 1);
-
-    this._dir.set(
-      (this.keys.right ? 1 : 0) - (this.keys.left ? 1 : 0),
-      (this.keys.forward ? 1 : 0) - (this.keys.backward ? 1 : 0)
-    );
-    if (this._dir.lengthSq() > 0) this._dir.normalize();
-
-    // inertie (damping)
-    this.velocity.x -= this.velocity.x * this.damping * dt;
-    this.velocity.y -= this.velocity.y * this.damping * dt;
-    this.velocity.x += this._dir.x * accel * dt;
-    this.velocity.y += this._dir.y * accel * dt;
-
-    this.controls.moveRight(this.velocity.x * dt);
-    this.controls.moveForward(this.velocity.y * dt);
-
-    this.constrain(this.camera.position);
-    this.camera.position.y = this.eyeHeight;
+    this._sync(dt, moved);
   }
+
+  _sync(dt, moved = 0) {
+    // head bob : amplitude lissée, fréquence liée à la distance parcourue
+    const target = moved > 0 ? 1 : 0;
+    this._bobAmp += (target - this._bobAmp) * Math.min(1, dt * 8);
+    this.phase += moved * 2.2;
+    const bobY = Math.sin(this.phase * 2) * 0.035 * this._bobAmp;
+    const bobX = Math.cos(this.phase) * 0.02 * this._bobAmp;
+    const sh = this.getShake();
+    const shx = sh ? (Math.random() - 0.5) * sh : 0, shy = sh ? (Math.random() - 0.5) * sh : 0;
+    this.camera.position.set(this.pos.x + bobX + shx, this.pos.y + LAYOUT.eye + bobY + shy, this.pos.z);
+  }
+
+  dispose() { this.offs.forEach((f) => f()); this.controls.dispose(); }
 }
