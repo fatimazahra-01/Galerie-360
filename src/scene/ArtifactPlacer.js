@@ -2,18 +2,20 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { createSpot, MAX_SHADOW_LIGHTS } from './Lights.js';
+import { normalizeModel } from '../objects/normalizeModel.js';
+import { makeRelic } from '../objects/ProceduralRelics.js';
 
 export class ArtifactPlacer {
-  constructor(scene, room, loadingManager) {
+  constructor(scene, world, loadingManager) {
     this.scene = scene;
-    this.room = room;
+    this.world = world;          // v3 : le World (étages) remplace la Room
 
     const draco = new DRACOLoader(loadingManager);
     draco.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.7/');
     this.loader = new GLTFLoader(loadingManager);
     this.loader.setDRACOLoader(draco);
 
-    this.entries = new Map(); // id -> { artifact, root, materials, focus }
+    this.entries = new Map(); // id -> { artifact, root, model, animations, materials, floor, focus }
     this.roots = [];          // groupes racines (pour le raycast)
   }
 
@@ -22,12 +24,14 @@ export class ArtifactPlacer {
   }
 
   async _place(artifact, index) {
+    // v3 : l'artefact vit sur un étage ; `position` est LOCALE à cet étage (0,0,0 = centre au sol)
+    const floor = this.world.floorById(artifact.floor) ?? this.world.floors[1] ?? this.world.floors[0];
     const [x, y, z] = artifact.position;
     const pedestalHeight = artifact.pedestalHeight ?? 1;
     const pedestalSize = artifact.pedestalSize ?? 0.9;
 
     // 1. Socle
-    const { topY } = this.room.addPedestal(x, y, z, pedestalHeight, pedestalSize);
+    const { topY } = floor.addPedestal(x, y, z, pedestalHeight, pedestalSize);
 
     // 2. Groupe racine de l'objet (position / rotation / échelle du JSON)
     const root = new THREE.Group();
@@ -38,24 +42,40 @@ export class ArtifactPlacer {
     root.rotation.set(rx, ry, rz);
     root.scale.setScalar(artifact.scale ?? 1);
 
-    // 3. Modèle GLB (placeholder si introuvable)
+    // 3. Modèle GLB (relique procédurale si type relic sans GLB, sinon placeholder)
     let model;
+    let animations = [];
+    let isPlaceholder = false;
     try {
       const gltf = await this.loader.loadAsync(artifact.model);
       model = gltf.scene;
+      animations = gltf.animations ?? [];
     } catch (error) {
-      console.warn(`[${artifact.id}] modèle introuvable (${artifact.model}) → placeholder`);
-      model = this._placeholder();
+      const proc = artifact.relicId ? makeRelic(artifact.relicId) : null;
+      if (proc) {
+        model = proc;
+      } else {
+        console.warn(`[${artifact.id}] modèle introuvable (${artifact.model}) → placeholder`);
+        model = this._placeholder();
+        isPlaceholder = true;
+      }
     }
+
+    if (!isPlaceholder && artifact.targetSize) {
+      normalizeModel(model, artifact.targetSize, artifact.yOffset ?? 0);
+    }
+
     model.traverse((o) => {
       if (o.isMesh) {
         o.castShadow = true;
         o.receiveShadow = true;
+        if (o.isSkinnedMesh) o.frustumCulled = false;
       }
     });
+
     root.add(model);
-    this.scene.add(root);
-    root.updateMatrixWorld(true);
+    floor.group.add(root);                 // v3 : enfant de l'étage (et non plus de la scène)
+    root.updateWorldMatrix(true, true);    // inclut la matrice de l'étage → Box3 en coordonnées MONDE
 
     // 4. Dimensions réelles de l'objet
     const box = new THREE.Box3().setFromObject(root);
@@ -65,16 +85,20 @@ export class ArtifactPlacer {
     // 5. Vitrine ajustée à l'objet
     if (artifact.vitrine !== false) {
       const width = Math.max(pedestalSize, size.x + 0.2, size.z + 0.2);
-      this.room.addVitrine(x, y + topY, z, width, size.y + 0.2);
+      floor.addVitrine(x, y + topY, z, width, size.y + 0.35);
     }
 
-    // 6. Spot dédié (ombres seulement sur les MAX_SHADOW_LIGHTS premiers)
-    createSpot(this.scene, center, index < MAX_SHADOW_LIGHTS);
+    // 6. Spot dédié (3 ombres maximum PAR ÉTAGE)
+    const shadowsOnFloor = floor.spots.filter((sp) => sp.userData.wantsShadow).length;
+    createSpot(floor, { x: center.x, y: center.y - floor.baseY, z: center.z }, shadowsOnFloor < MAX_SHADOW_LIGHTS);
 
     this.entries.set(artifact.id, {
       artifact,
       root,
+      model,
+      animations,
       materials: this._collectMaterials(root),
+      floor: floor.id,
       focus: { center, size: Math.max(size.x, size.y, size.z) }
     });
     this.roots.push(root);

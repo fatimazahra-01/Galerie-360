@@ -1,0 +1,171 @@
+{
+  "sphinx": {
+    "name": "Le Sphinx",
+    "question": "Le matin je marche à quatre pattes, le midi à deux, le soir à trois. Qui suis-je ?",
+    "answers": [
+      "homme",
+      "l'homme",
+      "humain",
+      "un homme",
+      "l'humain"
+    ],
+    "choices": [
+      "L'homme",
+      "Le chat",
+      "Le scarabée"
+    ],
+    "hint": "Pense à toute une vie.",
+    "onSuccess": "Tu es plus sage que tes pairs, mortel. Passe.",
+    "onFail": "Faux... Les ténèbres t'appellent.",
+    "spares": [
+      {
+        "question": "Quel fleuve a fait naître l'Égypte et ses pharaons ?",
+        "answers": [
+          "nil",
+          "le nil"
+        ],
+        "choices": [
+          "Le Nil",
+          "Le Tigre",
+          "Le Congo"
+        ],
+        "hint": "Il traverse le désert du sud au nord.",
+        "onSuccess": "Tu es plus sage que tes pairs, mortel. Passe.",
+        "onFail": "Faux... Les ténèbres t'appellent.",
+        "audio": "/audio/voice/sphinx-2.mp3"
+      },
+      {
+        "question": "Qu'est-ce qui t'appartient, mais que les autres utilisent plus que toi ?",
+        "answers": [
+          "nom",
+          "mon nom",
+          "ton nom",
+          "prenom",
+          "le nom"
+        ],
+        "choices": [
+          "Ton nom",
+          "Ton ombre",
+          "Ta clé"
+        ],
+        "hint": "On t'appelle avec.",
+        "onSuccess": "Tu es plus sage que tes pairs, mortel. Passe.",
+        "onFail": "Faux... Les ténèbres t'appellent.",
+        "audio": "/audio/voice/sphinx-3.mp3"
+      }
+    ],
+    "audioOk": "/audio/voice/sphinx-ok.mp3",
+    "audioKo": "/audio/voice/sphinx-ko.mp3",
+    "audio": "/audio/voice/sphinx-1.mp3"
+  },
+  "athena": {
+    "name": "Athéna",
+    "question": "Nymphe punie par Héra, je ne peux plus que répéter les derniers mots de ceux qui me parlent. Que suis-je devenue ?",
+    "answers": [
+      "echo",
+      "l'echo",
+      "un echo"
+    ],
+    "choices": [
+      "Un écho",
+      "Une ombre",
+      "Une sirène"
+    ],
+    "hint": "Crie dans une montagne et elle te répond.",
+    "onSuccess": "La sagesse t'honore, voyageur. Monte.",
+    "onFail": "Ce n'est pas la bonne réponse. Réfléchis encore.",
+    "spares": [
+      {
+        "question": "Quelle ville porte le nom de la déesse de la sagesse ?",
+        "answers": [
+          "athenes",
+          "athene"
+        ],
+        "choices": [
+          "Athènes",
+          "Sparte",
+          "Corinthe"
+        ],
+        "hint": "C'est la capitale de la Grèce.",
+        "onSuccess": "La sagesse t'honore, voyageur. Monte.",
+        "onFail": "Ce n'est pas la bonne réponse. Réfléchis encore.",
+        "audio": "/audio/voice/athena-2.mp3"
+      },
+      {
+        "question": "Quel héros grec n'avait qu'un seul point faible : son talon ?",
+        "answers": [
+          "achille"
+        ],
+        "choices": [
+          "Achille",
+          "Ulysse",
+          "Persée"
+        ],
+        "hint": "Héros de la guerre de Troie.",
+        "onSuccess": "La sagesse t'honore, voyageur. Monte.",
+        "onFail": "Ce n'est pas la bonne réponse. Réfléchis encore.",
+        "audio": "/audio/voice/athena-3.mp3"
+      }
+    ],
+    "audioOk": "/audio/voice/athena-ok.mp3",
+    "audioKo": "/audio/voice/athena-ko.mp3",
+    "audio": "/audio/voice/athena-1.mp3"
+  },
+  "gargoyle": {
+    "name": "La Gargouille",
+    "question": "Je tombe sans jamais me blesser, et je coule sans jamais avoir de lit. Qui suis-je ?",
+    "answers": [
+      "pluie",
+      "la pluie",
+      "eau",
+      "de la pluie"
+    ],
+    "choices": [
+      "La pluie",
+      "Le vent",
+      "La nuit"
+    ],
+    "hint": "Je sors de ma bouche de pierre quand il y a de l'orage.",
+    "onSuccess": "Grrr... Tu peux passer, petit humain.",
+    "onFail": "Faux ! Mes ailes frémissent...",
+    "spares": [
+      {
+        "question": "Quel roi légendaire a retiré l'épée du rocher ?",
+        "answers": [
+          "arthur",
+          "roi arthur",
+          "le roi arthur"
+        ],
+        "choices": [
+          "Arthur",
+          "Lancelot",
+          "Charlemagne"
+        ],
+        "hint": "Il avait une table ronde.",
+        "onSuccess": "Grrr... Tu peux passer, petit humain.",
+        "onFail": "Faux ! Mes ailes frémissent...",
+        "audio": "/audio/voice/gargoyle-2.mp3"
+      },
+      {
+        "question": "Plus on m'enlève, plus je deviens grand. Qui suis-je ?",
+        "answers": [
+          "trou",
+          "un trou",
+          "le trou"
+        ],
+        "choices": [
+          "Un trou",
+          "Un mur",
+          "Une tour"
+        ],
+        "hint": "On me creuse.",
+        "onSuccess": "Grrr... Tu peux passer, petit humain.",
+        "onFail": "Faux ! Mes ailes frémissent...",
+        "audio": "/audio/voice/gargoyle-3.mp3"
+      }
+    ],
+    "audioOk": "/audio/voice/gargoyle-ok.mp3",
+    "audioKo": "/audio/voice/gargoyle-ko.mp3",
+    "audio": "/audio/voice/gargoyle-1.mp3"
+  }
+}

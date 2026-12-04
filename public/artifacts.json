@@ -1,67 +1,611 @@
 [
   {
     "id": "momie-01",
-    "title": "Momie",
+    "title": "La Momie Bavarde",
     "model": "/models/momie.glb",
-    "position": [0, 0, -8],
-    "rotation": [0, 0, 0],
+    "position": [
+      0,
+      0,
+      -8
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
     "scale": 1,
     "pedestalHeight": 0.5,
     "pedestalSize": 1.1,
     "vitrine": true,
     "audio": "/audio/momie.mp3",
-    "text": { "period": "", "story": "" }
+    "hoverAudio": "/audio/momie-hello.mp3",
+    "text": {
+      "period": "Égypte ancienne · édition rigolote",
+      "story": "Pendant près de 3 000 ans, les Égyptiens ont pratiqué la momification pour conserver les corps. Le procédé durait environ 70 jours : le corps était séché avec du natron, un sel naturel, puis enveloppé de bandelettes de lin.\n\nCelle-ci a l'air d'avoir très bien dormi… jusqu'à ce que tu t'approches. Ne la regarde pas de trop près, elle est très sensible. Astuce : clique trois fois sur elle, elle adore danser.",
+      "facts": [
+        [
+          "Origine",
+          "Égypte ancienne"
+        ],
+        [
+          "Technique",
+          "Séchage au natron, bandelettes de lin"
+        ],
+        [
+          "Durée du procédé",
+          "Environ 70 jours"
+        ],
+        [
+          "Particularité",
+          "Danse sur demande"
+        ]
+      ]
+    },
+    "targetSize": 1.3,
+    "yOffset": 0.42,
+    "gag": "mummy",
+    "animations": {
+      "idle": "min_carl_mm_idle_001",
+      "wave": "mc_005_jerry_mainmenu_welcome_with_banana",
+      "dance": "min_mid_game_crash_butt_on_fire_001"
+    },
+    "proximityTrigger": 3,
+    "startleDistance": 1.7,
+    "speech": [
+      "Bello !",
+      "Tu m'as réveillé..."
+    ],
+    "floor": "floor1"
   },
   {
     "id": "vase-01",
-    "title": "Vase grec",
+    "title": "Hydrie d'apothicaire",
     "model": "/models/vase.glb",
-    "position": [-5, 0, -3],
-    "rotation": [0, 45, 0],
+    "position": [
+      1,
+      0,
+      -2
+    ],
+    "rotation": [
+      0,
+      45,
+      0
+    ],
     "scale": 1,
     "pedestalHeight": 1,
     "pedestalSize": 0.9,
     "vitrine": true,
     "audio": "/audio/vase.mp3",
-    "text": { "period": "", "story": "" }
+    "hoverAudio": "/audio/vase-hover.mp3",
+    "text": {
+      "period": "Grèce antique · réinterprétée par les apothicaires",
+      "story": "L'hydrie est à l'origine une cruche grecque à trois anses, utilisée pour puiser et transporter l'eau. Ici, cette forme classique a été reprise pour un vase d'apothicaire : un pot destiné à conserver les remèdes et préparations des pharmaciens d'autrefois.\n\nIl a l'air très calme. Approche-toi pour voir.",
+      "facts": [
+        [
+          "Forme",
+          "Hydrie à trois anses"
+        ],
+        [
+          "Usage",
+          "Conservation de remèdes"
+        ],
+        [
+          "Matière",
+          "Céramique"
+        ]
+      ]
+    },
+    "targetSize": 0.7,
+    "gag": "vaseBoo",
+    "proximityTrigger": 2.5,
+    "speech": [
+      "BOO !"
+    ],
+    "floor": "floor2"
   },
   {
     "id": "masque-01",
-    "title": "Masque",
+    "title": "Masque n'tomo",
     "model": "/models/masque.glb",
-    "position": [5, 0, -3],
-    "rotation": [0, -45, 0],
+    "position": [
+      5,
+      0,
+      -3
+    ],
+    "rotation": [
+      0,
+      -45,
+      0
+    ],
     "scale": 1,
     "pedestalHeight": 1,
     "pedestalSize": 0.9,
     "vitrine": true,
     "audio": "/audio/masque.mp3",
-    "text": { "period": "", "story": "" }
+    "hoverAudio": "/audio/masque-hover.mp3",
+    "text": {
+      "period": "Mali · société d'initiation n'tomo",
+      "story": "Le n'tomo est une société d'initiation du peuple bamana (bambara), au Mali. Ses masques, souvent surmontés de cornes, apparaissent lors de cérémonies liées au passage des jeunes garçons à l'âge adulte.\n\nAttention : où que tu ailles dans la salle, ses yeux semblent te suivre.",
+      "facts": [
+        [
+          "Peuple",
+          "Bamana (Mali)"
+        ],
+        [
+          "Fonction",
+          "Cérémonies d'initiation"
+        ],
+        [
+          "Matière",
+          "Bois sculpté"
+        ]
+      ]
+    },
+    "targetSize": 0.5,
+    "gag": "maskFollow",
+    "proximityTrigger": 6,
+    "maxYaw": 60,
+    "faceOffset": 0,
+    "floor": "floor1"
   },
   {
     "id": "epee-01",
-    "title": "Épée",
+    "title": "Sabre d'officier de dragons",
     "model": "/models/epee.glb",
-    "position": [-5, 0, 3],
-    "rotation": [0, 90, 0],
+    "position": [
+      5,
+      0,
+      -2
+    ],
+    "rotation": [
+      0,
+      90,
+      0
+    ],
     "scale": 1,
     "pedestalHeight": 1,
     "pedestalSize": 0.9,
     "vitrine": true,
     "audio": "/audio/epee.mp3",
-    "text": { "period": "", "story": "" }
+    "hoverAudio": "/audio/epee-hover.mp3",
+    "text": {
+      "period": "Modèle 1881/1909 · cavalerie",
+      "story": "Les dragons étaient à l'origine des soldats montés qui pouvaient aussi combattre à pied. Pour un officier, le sabre est autant un insigne de grade qu'une arme.\n\nCelui-ci, de modèle 1881/1909, a été remis comme récompense. On le regarde, on ne le touche pas.",
+      "facts": [
+        [
+          "Type",
+          "Sabre d'officier"
+        ],
+        [
+          "Modèle",
+          "1881/1909"
+        ],
+        [
+          "Distinction",
+          "Remis en récompense"
+        ]
+      ]
+    },
+    "targetSize": 0.9,
+    "floor": "floor3"
   },
   {
     "id": "sarcophage-01",
-    "title": "Sarcophage",
+    "title": "Cercueil d'el-Hiba",
     "model": "/models/sarcophage.glb",
-    "position": [5, 0, 3],
-    "rotation": [0, -90, 0],
+    "position": [
+      5,
+      0,
+      3
+    ],
+    "rotation": [
+      0,
+      -90,
+      0
+    ],
     "scale": 1,
     "pedestalHeight": 0.4,
     "pedestalSize": 1.2,
     "vitrine": false,
     "audio": "/audio/sarcophage.mp3",
-    "text": { "period": "", "story": "" }
+    "hoverAudio": "/audio/sarcophage-hover.mp3",
+    "text": {
+      "period": "Égypte ancienne · Moyenne-Égypte",
+      "story": "Pour les Égyptiens, le cercueil était bien plus qu'une boîte : il protégeait le défunt et l'aidait dans son voyage vers l'au-delà. Il était souvent décoré de figures divines, de hiéroglyphes et de formules protectrices.\n\nCelui-ci provient d'el-Hiba, un site archéologique de Moyenne-Égypte.",
+      "facts": [
+        [
+          "Origine",
+          "el-Hiba, Égypte"
+        ],
+        [
+          "Fonction",
+          "Protéger le défunt"
+        ],
+        [
+          "Matière",
+          "Bois peint"
+        ]
+      ]
+    },
+    "targetSize": 1.9,
+    "floor": "floor1"
+  },
+  {
+    "id": "floor2-obj1",
+    "title": "Casque spartiate",
+    "model": "/models/floor2-obj1.glb",
+    "floor": "floor2",
+    "position": [
+      5,
+      0,
+      -5
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": 1,
+    "pedestalHeight": 1,
+    "pedestalSize": 0.9,
+    "vitrine": true,
+    "targetSize": 0.65,
+    "text": {
+      "period": "Grèce antique",
+      "story": "Le casque spartiate protégeait la tête des hoplites, ces fantassins lourdement armés qui combattaient en phalange. Son cimier et ses larges protections de joues donnaient à chaque soldat un air terrifiant.\n\nLes Spartiates s'entraînaient dès l'enfance : on raconte qu'ils revenaient de la guerre avec leur bouclier, ou couchés dessus.",
+      "facts": [
+        [
+          "Origine",
+          "Sparte, Grèce"
+        ],
+        [
+          "Fonction",
+          "Protection du guerrier"
+        ],
+        [
+          "Matière",
+          "Bronze"
+        ]
+      ]
+    },
+    "audio": "/audio/floor2-obj1.mp3",
+    "hoverAudio": "/audio/floor2-obj1-hover.mp3"
+  },
+  {
+    "id": "floor2-obj2",
+    "title": "Artefact grec II",
+    "model": "/models/floor2-obj2.glb",
+    "floor": "floor2",
+    "position": [
+      5,
+      0,
+      1
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": 1,
+    "pedestalHeight": 1,
+    "pedestalSize": 0.9,
+    "vitrine": true,
+    "targetSize": 0.8,
+    "text": {
+      "period": "Grèce antique",
+      "story": "Cet objet vient de l'atelier d'un artisan grec. Dans l'Antiquité, chaque pièce était faite à la main, puis offerte aux dieux ou gardée pour les grandes fêtes de la cité.\n\nBeaucoup d'objets grecs étaient peints de scènes de la mythologie : héros, monstres et dieux de l'Olympe.",
+      "facts": [
+        [
+          "Origine",
+          "Grèce antique"
+        ],
+        [
+          "Fonction",
+          "Usage rituel et décoratif"
+        ],
+        [
+          "Matière",
+          "Terre cuite ou bronze"
+        ]
+      ]
+    },
+    "audio": "/audio/floor2-obj2.mp3",
+    "hoverAudio": "/audio/floor2-obj2-hover.mp3"
+  },
+  {
+    "id": "floor2-obj3",
+    "title": "Vase grec ancien",
+    "model": "/models/floor2-obj3.glb",
+    "floor": "floor2",
+    "position": [
+      5,
+      0,
+      7
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": 1,
+    "pedestalHeight": 1,
+    "pedestalSize": 0.9,
+    "vitrine": true,
+    "targetSize": 0.7,
+    "text": {
+      "period": "Grèce antique",
+      "story": "Ce vase servait à conserver l'huile, le vin ou l'eau. Les potiers d'Athènes le décoraient de silhouettes noires ou rouges, racontant les exploits d'Héraclès ou de Thésée.\n\nOn dit que certains vases de ce musée murmurent encore, la nuit.",
+      "facts": [
+        [
+          "Origine",
+          "Athènes, Grèce"
+        ],
+        [
+          "Fonction",
+          "Stockage de liquides"
+        ],
+        [
+          "Matière",
+          "Terre cuite peinte"
+        ]
+      ]
+    },
+    "audio": "/audio/floor2-obj3.mp3",
+    "hoverAudio": "/audio/floor2-obj3-hover.mp3"
+  },
+  {
+    "id": "floor3-obj1",
+    "title": "Armure de chevalier",
+    "model": "/models/floor3-obj1.glb",
+    "floor": "floor3",
+    "position": [
+      5,
+      0,
+      -7
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": 1,
+    "pedestalHeight": 1,
+    "pedestalSize": 0.9,
+    "vitrine": true,
+    "targetSize": 1.1,
+    "text": {
+      "period": "Europe médiévale",
+      "story": "L'armure du chevalier pouvait peser plus de vingt kilos. Chaque plaque d'acier était forgée à la main et articulée pour permettre de se battre, de monter à cheval et même de s'asseoir.\n\nOn raconte que le chevalier qui la portait n'a jamais quitté le château. Son armure, elle, tient toujours debout.",
+      "facts": [
+        [
+          "Époque",
+          "Moyen Âge tardif"
+        ],
+        [
+          "Fonction",
+          "Protection au combat"
+        ],
+        [
+          "Matière",
+          "Acier forgé"
+        ]
+      ]
+    },
+    "audio": "/audio/floor3-obj1.mp3",
+    "hoverAudio": "/audio/floor3-obj1-hover.mp3"
+  },
+  {
+    "id": "floor3-obj2",
+    "title": "Sculpture européenne",
+    "model": "/models/floor3-obj2.glb",
+    "floor": "floor3",
+    "position": [
+      1,
+      0,
+      -2
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": 1,
+    "pedestalHeight": 1,
+    "pedestalSize": 0.9,
+    "vitrine": true,
+    "targetSize": 0.85,
+    "text": {
+      "period": "Europe",
+      "story": "Cette sculpture est l'œuvre d'un atelier européen. Les sculpteurs travaillaient la pierre ou le marbre pendant des mois, pour orner les églises, les palais et les jardins des seigneurs.\n\nSi tu la regardes assez longtemps, elle semble cligner des yeux.",
+      "facts": [
+        [
+          "Origine",
+          "Europe"
+        ],
+        [
+          "Fonction",
+          "Décor et prestige"
+        ],
+        [
+          "Matière",
+          "Pierre ou marbre"
+        ]
+      ]
+    },
+    "audio": "/audio/floor3-obj2.mp3",
+    "hoverAudio": "/audio/floor3-obj2-hover.mp3"
+  },
+  {
+    "id": "floor3-obj3",
+    "title": "Horloge ancienne",
+    "model": "/models/floor3-obj3.glb",
+    "floor": "floor3",
+    "position": [
+      5,
+      0,
+      3
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": 1,
+    "pedestalHeight": 1,
+    "pedestalSize": 0.9,
+    "vitrine": true,
+    "targetSize": 0.75,
+    "text": {
+      "period": "Europe",
+      "story": "Les premières horloges mécaniques sont apparues dans les clochers européens, au Moyen Âge. Elles ne servaient pas à donner l'heure exacte, mais à régler la vie du village : prières, marché, couvre-feu.\n\nAu musée Valdemar, celle-ci s'est arrêtée en 1923. Depuis, elle sonne parfois toute seule.",
+      "facts": [
+        [
+          "Origine",
+          "Europe médiévale"
+        ],
+        [
+          "Fonction",
+          "Mesurer le temps"
+        ],
+        [
+          "Matière",
+          "Fer, laiton et bois"
+        ]
+      ]
+    },
+    "audio": "/audio/floor3-obj3.mp3",
+    "hoverAudio": "/audio/floor3-obj3-hover.mp3"
+  },
+  {
+    "id": "relic-ankh",
+    "type": "relic",
+    "relicId": "ankh",
+    "floor": "floor1",
+    "title": "L'Ankh doré",
+    "model": "/models/relics/ankh.glb",
+    "position": [
+      0,
+      0,
+      5
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": 1,
+    "pedestalHeight": 1,
+    "pedestalSize": 0.8,
+    "vitrine": false,
+    "targetSize": 0.45,
+    "yOffset": 0.1,
+    "text": {
+      "period": "Relique · Égypte antique",
+      "story": "En Égypte ancienne, l'ankh était le hiéroglyphe de la vie. Souvent tenue par les dieux et les pharaons, cette croix ansée symbolisait le souffle éternel et la protection dans l'au-delà.\n\nCelle-ci est posée sans vitrine, comme si elle n'avait rien à craindre du temps. En t'approchant, tu sentiras peut-être une légère chaleur… ou ce n'est que l'éclat de l'or.",
+      "facts": [
+        [
+          "Origine",
+          "Égypte antique"
+        ],
+        [
+          "Symbolique",
+          "Vie éternelle et souffle divin"
+        ],
+        [
+          "Matière",
+          "Or ciselé"
+        ]
+      ]
+    },
+    "audio": "/audio/relic-ankh.mp3",
+    "hoverAudio": "/audio/relic-ankh-hover.mp3"
+  },
+  {
+    "id": "relic-laurel",
+    "type": "relic",
+    "relicId": "laurel",
+    "floor": "floor2",
+    "title": "Couronne de laurier",
+    "model": "/models/relics/laurel.glb",
+    "position": [
+      0,
+      0,
+      5
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": 1,
+    "pedestalHeight": 1,
+    "pedestalSize": 0.8,
+    "vitrine": false,
+    "targetSize": 0.5,
+    "yOffset": 0.1,
+    "text": {
+      "period": "Relique · Grèce antique",
+      "story": "Dans la Grèce antique, le laurier était l'arbre sacré d'Apollon. Tressée en couronne, cette plante récompensait les vainqueurs des Jeux pythiques, les poètes et les grands stratèges de la cité.\n\nSes feuilles n'ont jamais fané depuis l'Antiquité. On murmure qu'elle ne se laisse saisir que par ceux qui ont l'âme d'un champion.",
+      "facts": [
+        [
+          "Origine",
+          "Grèce antique"
+        ],
+        [
+          "Fonction",
+          "Récompense des vainqueurs"
+        ],
+        [
+          "Matière",
+          "Feuilles de laurier et bronze doré"
+        ]
+      ]
+    },
+    "audio": "/audio/relic-laurel.mp3",
+    "hoverAudio": "/audio/relic-laurel-hover.mp3"
+  },
+  {
+    "id": "relic-crystal-eye",
+    "type": "relic",
+    "relicId": "crystal-eye",
+    "floor": "floor3",
+    "title": "Œil de cristal",
+    "model": "/models/relics/crystal-eye.glb",
+    "position": [
+      0,
+      0,
+      5
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": 1,
+    "pedestalHeight": 1,
+    "pedestalSize": 0.8,
+    "vitrine": false,
+    "targetSize": 0.4,
+    "yOffset": 0.1,
+    "text": {
+      "period": "Relique · Europe",
+      "story": "Depuis le Moyen Âge, les érudits et les alchimistes européens taillaient le cristal de roche pour en faire des lentilles et des sphères de divination, persuadés que la pierre pure pouvait révéler ce qui est caché.\n\nAu musée Valdemar, cet œil ne dort jamais. Si tu crois être seul à l'étage, regarde son reflet : il t'a déjà repéré.",
+      "facts": [
+        [
+          "Origine",
+          "Europe"
+        ],
+        [
+          "Fonction",
+          "Divination et clairvoyance"
+        ],
+        [
+          "Matière",
+          "Cristal de roche taillé"
+        ]
+      ]
+    },
+    "audio": "/audio/relic-crystal-eye.mp3",
+    "hoverAudio": "/audio/relic-crystal-eye-hover.mp3"
   }
 ]
