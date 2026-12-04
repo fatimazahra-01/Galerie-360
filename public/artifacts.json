@@ -10,7 +10,7 @@
     ],
     "rotation": [
       0,
-      180,
+      0,
       0
     ],
     "scale": 1,
@@ -252,9 +252,24 @@
     "targetSize": 0.65,
     "text": {
       "period": "Grèce antique",
-      "story": "",
-      "facts": []
-    }
+      "story": "Le casque spartiate protégeait la tête des hoplites, ces fantassins lourdement armés qui combattaient en phalange. Son cimier et ses larges protections de joues donnaient à chaque soldat un air terrifiant.\n\nLes Spartiates s'entraînaient dès l'enfance : on raconte qu'ils revenaient de la guerre avec leur bouclier, ou couchés dessus.",
+      "facts": [
+        [
+          "Origine",
+          "Sparte, Grèce"
+        ],
+        [
+          "Fonction",
+          "Protection du guerrier"
+        ],
+        [
+          "Matière",
+          "Bronze"
+        ]
+      ]
+    },
+    "audio": "/audio/floor2-obj1.mp3",
+    "hoverAudio": "/audio/floor2-obj1-hover.mp3"
   },
   {
     "id": "floor2-obj2",
@@ -278,9 +293,24 @@
     "targetSize": 0.8,
     "text": {
       "period": "Grèce antique",
-      "story": "",
-      "facts": []
-    }
+      "story": "Cet objet vient de l'atelier d'un artisan grec. Dans l'Antiquité, chaque pièce était faite à la main, puis offerte aux dieux ou gardée pour les grandes fêtes de la cité.\n\nBeaucoup d'objets grecs étaient peints de scènes de la mythologie : héros, monstres et dieux de l'Olympe.",
+      "facts": [
+        [
+          "Origine",
+          "Grèce antique"
+        ],
+        [
+          "Fonction",
+          "Usage rituel et décoratif"
+        ],
+        [
+          "Matière",
+          "Terre cuite ou bronze"
+        ]
+      ]
+    },
+    "audio": "/audio/floor2-obj2.mp3",
+    "hoverAudio": "/audio/floor2-obj2-hover.mp3"
   },
   {
     "id": "floor2-obj3",
@@ -304,9 +334,24 @@
     "targetSize": 0.7,
     "text": {
       "period": "Grèce antique",
-      "story": "",
-      "facts": []
-    }
+      "story": "Ce vase servait à conserver l'huile, le vin ou l'eau. Les potiers d'Athènes le décoraient de silhouettes noires ou rouges, racontant les exploits d'Héraclès ou de Thésée.\n\nOn dit que certains vases de ce musée murmurent encore, la nuit.",
+      "facts": [
+        [
+          "Origine",
+          "Athènes, Grèce"
+        ],
+        [
+          "Fonction",
+          "Stockage de liquides"
+        ],
+        [
+          "Matière",
+          "Terre cuite peinte"
+        ]
+      ]
+    },
+    "audio": "/audio/floor2-obj3.mp3",
+    "hoverAudio": "/audio/floor2-obj3-hover.mp3"
   },
   {
     "id": "floor3-obj1",
@@ -320,7 +365,7 @@
     ],
     "rotation": [
       0,
-      -90,
+      0,
       0
     ],
     "scale": 1,
@@ -330,9 +375,24 @@
     "targetSize": 1.1,
     "text": {
       "period": "Europe médiévale",
-      "story": "",
-      "facts": []
-    }
+      "story": "L'armure du chevalier pouvait peser plus de vingt kilos. Chaque plaque d'acier était forgée à la main et articulée pour permettre de se battre, de monter à cheval et même de s'asseoir.\n\nOn raconte que le chevalier qui la portait n'a jamais quitté le château. Son armure, elle, tient toujours debout.",
+      "facts": [
+        [
+          "Époque",
+          "Moyen Âge tardif"
+        ],
+        [
+          "Fonction",
+          "Protection au combat"
+        ],
+        [
+          "Matière",
+          "Acier forgé"
+        ]
+      ]
+    },
+    "audio": "/audio/floor3-obj1.mp3",
+    "hoverAudio": "/audio/floor3-obj1-hover.mp3"
   },
   {
     "id": "floor3-obj2",
@@ -346,7 +406,7 @@
     ],
     "rotation": [
       0,
-      180,
+      0,
       0
     ],
     "scale": 1,
@@ -356,9 +416,24 @@
     "targetSize": 0.85,
     "text": {
       "period": "Europe",
-      "story": "",
-      "facts": []
-    }
+      "story": "Cette sculpture est l'œuvre d'un atelier européen. Les sculpteurs travaillaient la pierre ou le marbre pendant des mois, pour orner les églises, les palais et les jardins des seigneurs.\n\nSi tu la regardes assez longtemps, elle semble cligner des yeux.",
+      "facts": [
+        [
+          "Origine",
+          "Europe"
+        ],
+        [
+          "Fonction",
+          "Décor et prestige"
+        ],
+        [
+          "Matière",
+          "Pierre ou marbre"
+        ]
+      ]
+    },
+    "audio": "/audio/floor3-obj2.mp3",
+    "hoverAudio": "/audio/floor3-obj2-hover.mp3"
   },
   {
     "id": "floor3-obj3",
@@ -382,9 +457,24 @@
     "targetSize": 0.75,
     "text": {
       "period": "Europe",
-      "story": "",
-      "facts": []
-    }
+      "story": "Les premières horloges mécaniques sont apparues dans les clochers européens, au Moyen Âge. Elles ne servaient pas à donner l'heure exacte, mais à régler la vie du village : prières, marché, couvre-feu.\n\nAu musée Valdemar, celle-ci s'est arrêtée en 1923. Depuis, elle sonne parfois toute seule.",
+      "facts": [
+        [
+          "Origine",
+          "Europe médiévale"
+        ],
+        [
+          "Fonction",
+          "Mesurer le temps"
+        ],
+        [
+          "Matière",
+          "Fer, laiton et bois"
+        ]
+      ]
+    },
+    "audio": "/audio/floor3-obj3.mp3",
+    "hoverAudio": "/audio/floor3-obj3-hover.mp3"
   },
   {
     "id": "relic-ankh",
@@ -411,9 +501,24 @@
     "yOffset": 0.1,
     "text": {
       "period": "Relique · Égypte antique",
-      "story": "Le symbole de la vie éternelle. (texte à écrire par C)",
-      "facts": []
-    }
+      "story": "En Égypte ancienne, l'ankh était le hiéroglyphe de la vie. Souvent tenue par les dieux et les pharaons, cette croix ansée symbolisait le souffle éternel et la protection dans l'au-delà.\n\nCelle-ci est posée sans vitrine, comme si elle n'avait rien à craindre du temps. En t'approchant, tu sentiras peut-être une légère chaleur… ou ce n'est que l'éclat de l'or.",
+      "facts": [
+        [
+          "Origine",
+          "Égypte antique"
+        ],
+        [
+          "Symbolique",
+          "Vie éternelle et souffle divin"
+        ],
+        [
+          "Matière",
+          "Or ciselé"
+        ]
+      ]
+    },
+    "audio": "/audio/relic-ankh.mp3",
+    "hoverAudio": "/audio/relic-ankh-hover.mp3"
   },
   {
     "id": "relic-laurel",
@@ -440,9 +545,24 @@
     "yOffset": 0.1,
     "text": {
       "period": "Relique · Grèce antique",
-      "story": "La récompense des vainqueurs. (texte à écrire par C)",
-      "facts": []
-    }
+      "story": "Dans la Grèce antique, le laurier était l'arbre sacré d'Apollon. Tressée en couronne, cette plante récompensait les vainqueurs des Jeux pythiques, les poètes et les grands stratèges de la cité.\n\nSes feuilles n'ont jamais fané depuis l'Antiquité. On murmure qu'elle ne se laisse saisir que par ceux qui ont l'âme d'un champion.",
+      "facts": [
+        [
+          "Origine",
+          "Grèce antique"
+        ],
+        [
+          "Fonction",
+          "Récompense des vainqueurs"
+        ],
+        [
+          "Matière",
+          "Feuilles de laurier et bronze doré"
+        ]
+      ]
+    },
+    "audio": "/audio/relic-laurel.mp3",
+    "hoverAudio": "/audio/relic-laurel-hover.mp3"
   },
   {
     "id": "relic-crystal-eye",
@@ -469,8 +589,23 @@
     "yOffset": 0.1,
     "text": {
       "period": "Relique · Europe",
-      "story": "Un œil qui voit tout. (texte à écrire par C)",
-      "facts": []
-    }
+      "story": "Depuis le Moyen Âge, les érudits et les alchimistes européens taillaient le cristal de roche pour en faire des lentilles et des sphères de divination, persuadés que la pierre pure pouvait révéler ce qui est caché.\n\nAu musée Valdemar, cet œil ne dort jamais. Si tu crois être seul à l'étage, regarde son reflet : il t'a déjà repéré.",
+      "facts": [
+        [
+          "Origine",
+          "Europe"
+        ],
+        [
+          "Fonction",
+          "Divination et clairvoyance"
+        ],
+        [
+          "Matière",
+          "Cristal de roche taillé"
+        ]
+      ]
+    },
+    "audio": "/audio/relic-crystal-eye.mp3",
+    "hoverAudio": "/audio/relic-crystal-eye-hover.mp3"
   }
 ]

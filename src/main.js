@@ -18,6 +18,7 @@ import { ArtifactViewer } from './viewer/ArtifactViewer.js';
 import { preloadArtifact } from './viewer/loadArtifact.js';
 import { on } from './scene/bus.js';
 import { initUI } from './ui/ui.js';
+import { initGame } from './game/index.js';
 
 const canvas = document.getElementById('scene-canvas');
 
@@ -33,6 +34,7 @@ loadingManager.onLoad = hideLoader;
 const sm = new SceneManager(canvas);
 initUI({ camera: sm.camera });
 new Hud();                       // messages + écran de fin (partie A)
+initGame();                      // partie C : état, énigmes, HUD, audio
 new ArtifactViewer();
 const state = { inArtifact: false, started: false };
 const touch = isTouchDevice();

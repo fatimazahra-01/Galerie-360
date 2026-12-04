@@ -267,7 +267,8 @@ export async function initUI() {
 
   // ---------- Voix de la momie : dès que le viseur est sur l'objet ----------
   window.addEventListener('artifact:hover', (e) => {
-    const a = artifacts.find((x) => x.id === e.detail);
+    const id = e.detail?.id ?? e.detail;   // Interaction.js émet { id }
+    const a = artifacts.find((x) => x.id === id);
     if (a?.hoverAudio && entered && !inArtifact) audio.hoverVoice(a.hoverAudio);
   });
   window.addEventListener('mummy:dance', () => audio.play('dance'));

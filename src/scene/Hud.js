@@ -17,7 +17,7 @@ const CSS = `
 .a-over button:hover{background:#ffe3a8}`;
 
 const MESSAGES = {
-  elevator: "Le câble a cédé. L'ascenseur du musée n'a jamais été réparé…",
+  elevator: "L'ascenseur n'était pas une bonne idée...",
   default: 'Le musée vous a emporté.'
 };
 

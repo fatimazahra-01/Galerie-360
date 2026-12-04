@@ -8,7 +8,7 @@ export const GUARDIANS = {
   sphinx: {
     model: '/models/guardians/sphinx.glb',
     size: 1.7,
-    frontYaw: 0, 
+    frontYaw: 0,
     moveAside: [3, 0, -0.5],
     light: 0xffc27a
   },
@@ -95,7 +95,7 @@ export class GuardianManager {
       a.update(dt, _cam, t);
       if (Math.abs(_cam.y - a.floor.eyeY) > 3) continue;
 
-      const reach = a.cfg.approachDist ?? 3.6;
+      const reach = a.cfg.approachDist ?? 3;
       if (a.dist < reach) {
         this.current = a;
         if (!a.solved && !a.engaged) {
