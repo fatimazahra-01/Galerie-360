@@ -16,6 +16,7 @@ export const GUARDIANS = {
     model: '/models/guardians/athena.glb',
     size: 2.4,
     y: 0.5,
+    tiltX: 0.2,
     collider: false,
     frontYaw: 0, // socle de 0,5 m déjà posé par Floor.js
     light: 0xbcd2ff
