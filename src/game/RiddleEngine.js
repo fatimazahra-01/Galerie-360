@@ -30,10 +30,13 @@ const CSS = `
 
 // minuscules, sans accents, sans ponctuation, sans article de tête
 export const norm = (s) => String(s ?? '')
-  .toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-  .replace(/[’']/g, ' ').replace(/[^a-z0-9 ]/g, ' ')
-  .replace(/\b(le|la|les|l|un|une|des|du|de|d|mon|ton|son)\b/g, ' ')
-  .replace(/\s+/g, ' ').trim();
+    .toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[’']/g, ' ').replace(/[^a-z0-9 ]/g, ' ')
+    .replace(/\b(le|la|les|l|un|une|des|du|de|d|mon|ton|son)\b/g, ' ')
+    .replace(/\s+/g, ' ').trim();
+
+// vitesse (ms/lettre) pour que le texte finisse en même temps que la voix
+const speedFor = (ms, text, fallback) => (ms > 0 ? Math.max(12, Math.min(90, (ms * 0.95) / Math.max(1, text.length))) : fallback);
 
 export class RiddleEngine {
   constructor(gameState, riddles, audio) {
@@ -43,23 +46,39 @@ export class RiddleEngine {
     this.open = false; this.ctx = null; this.typing = null;
     const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
     this._build();
-    on('guardian:approach', (d) => this.show(d));
-    // Filet de sécurité : ne dépend pas de la distance de B. Si le joueur est près d'un gardien non libéré, on ouvre l'énigme.
-    this.armed = new Map();
+    // L'énigme ne s'ouvre PAS à l'arrivée : il faut s'approcher ET regarder le gardien pendant ~1,5 s.
+    for (const g of Object.values(riddles)) {            // précharge les voix : on connaît leur durée au moment de jouer
+      this.audio?.preload(g.audioOk); this.audio?.preload(g.audioKo);
+      for (const r of [g, ...(g.spares ?? [])]) this.audio?.preload(r.audio);
+    }
+    this.armed = new Map(); this.look = new Map(); this.graceUntil = 0;
+    on('floor:enter', () => { this.graceUntil = Date.now() + 3500; });   // le temps de voir le gardien
     setInterval(() => this._proximity(), 250);
   }
 
   _proximity() {
     const gm = window.guardians;
-    if (!gm?.actors || this.open || this.gs.state === 'GAME_OVER' || this.gs.state === 'MENU') return;
-    const camY = gm.camera?.position?.y ?? 0;
+    if (!gm?.actors || this.open || Date.now() < this.graceUntil) return;
+    if (this.gs.state === 'GAME_OVER' || this.gs.state === 'MENU') return;
+    const cam = gm.camera;
+    const dir = cam.position.clone(); cam.getWorldDirection(dir);          // direction du regard
+    const camPos = cam.getWorldPosition(cam.position.clone());
     for (const a of gm.actors.values()) {
-      const id = a.floor?.id, near = a.dist < 7 && Math.abs(camY - a.floor.eyeY) < 3 && a.floor.group.visible;
-      if (!near) { if (a.dist > 8.5) this.armed.set(a.name, true); continue; }
+      const id = a.floor?.id;
+      if (a.dist > 8.5) this.armed.set(a.name, true);
       if (this.gs.isSolved(id) || a.solved || this.armed.get(a.name) === false) continue;
-      this.armed.set(a.name, false);                 // ne se rouvre pas tant qu'on ne s'est pas éloigné (> 8,5 m)
-      this.show({ guardian: a.name, floor: id });
-      return;
+      if (!a.floor.group.visible || Math.abs(camPos.y - a.floor.eyeY) > 3) { this.look.set(a.name, 0); continue; }
+      const e = a.root.matrixWorld.elements;                                // position monde du gardien
+      const dx = e[12] - camPos.x, dz = e[14] - camPos.z, len = Math.hypot(dx, dz) || 1;
+      const facing = (dir.x * dx + dir.z * dz) / (len * (Math.hypot(dir.x, dir.z) || 1)); // 1 = en face
+      const ok = a.dist < 5.5 && facing > 0.75;                             // proche et ~40° du centre
+      const t = ok ? (this.look.get(a.name) ?? 0) + 1 : 0;
+      this.look.set(a.name, t);
+      if (t >= 6) {                                                          // 6 x 0,25 s = 1,5 s
+        this.armed.set(a.name, false); this.look.set(a.name, 0);
+        this.show({ guardian: a.name, floor: id });
+        return;
+      }
     }
   }
 
@@ -118,8 +137,8 @@ export class RiddleEngine {
     this.el.classList.add('show');
     window.nav?.unlock();                                   // libère la souris et gèle la caméra
     document.exitPointerLock?.();
-    this.typing = typewrite(this.q, r.question, 30);
-    this.audio?.voice(r.audio);
+    const ms = this.audio?.voice(r.audio) ?? 0;
+    this.typing = typewrite(this.q, r.question, speedFor(ms, r.question, 30));
     setTimeout(() => this.input.focus(), 50);
     emit('riddle:open', { guardian: key, floor });
   }
@@ -153,8 +172,8 @@ export class RiddleEngine {
 
     if (ok) {
       this.input.disabled = true;
-      this.typing = typewrite(this.msg, r.onSuccess, 26);
-      this.audio?.voice(r.audioOk);
+      const ms = this.audio?.voice(r.audioOk) ?? 0;
+      this.typing = typewrite(this.msg, r.onSuccess, speedFor(ms, r.onSuccess, 26));
       this.attempts[key] = 0;
       emit('riddle:solved', { guardian: key, floor, attempts: att, firstTry: att === 0 });
       setTimeout(() => this.close(), 2400);
@@ -165,8 +184,8 @@ export class RiddleEngine {
     const remaining = 3 - this.attempts[key];
     this._renderTries();
     this.card.classList.remove('shake'); void this.card.offsetWidth; this.card.classList.add('shake');
-    this.typing = typewrite(this.msg, r.onFail, 22);
-    this.audio?.voice(r.audioKo);
+    const msKo = this.audio?.voice(r.audioKo) ?? 0;
+    this.typing = typewrite(this.msg, r.onFail, speedFor(msKo, r.onFail, 22));
     this.input.value = '';
     const final = remaining <= 0;
     emit('riddle:failed', { guardian: key, floor, attempts: this.attempts[key], remaining: Math.max(0, remaining), final });

@@ -270,6 +270,7 @@ export async function initUI() {
     const id = e.detail?.id ?? e.detail;   // Interaction.js émet { id }
     const a = artifacts.find((x) => x.id === id);
     if (a?.hoverAudio && entered && !inArtifact) audio.hoverVoice(a.hoverAudio);
+    else if (!a) audio.stopVoices();
   });
   window.addEventListener('mummy:dance', () => audio.play('dance'));
 }

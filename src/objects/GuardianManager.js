@@ -96,7 +96,7 @@ export class GuardianManager {
       a.update(dt, _cam, t);
       if (Math.abs(_cam.y - a.floor.eyeY) > 3) continue;
 
-      const reach = a.cfg.approachDist ?? 3;
+      const reach = a.cfg.approachDist ?? 2;
       if (a.dist < reach) {
         this.current = a;
         if (!a.solved && !a.engaged) {
