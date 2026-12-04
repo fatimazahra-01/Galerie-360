@@ -47,6 +47,8 @@ export class GuardianActor {
         if (o.isSkinnedMesh) o.frustumCulled = false;
       }
     });
+    if (cfg.tiltX) model.rotation.x += cfg.tiltX;
+    if (cfg.tiltZ) model.rotation.z += cfg.tiltZ;
     this.model = model;
     this.player = gltf?.animations?.length
       ? new AnimationPlayer(model, gltf.animations, cfg.animations)
