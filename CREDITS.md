@@ -16,15 +16,3 @@
 | Gargouille | Gargoyle 85K Tris | adamvfc | CC Attribution | https://sketchfab.com/3d-models/gargoyle-85k-tris-6ee63765c42642928c61510dac7b3df4 |
 | Sphinx d'Hatchepsout | Sphinx of Hatshepsut | danderson4 | CC Attribution-NonCommercial | https://sketchfab.com/3d-models/sphinx-of-hatshepsut-bf46a8a24521494ea6dadb9b91d10cf3 |
 | Athéna Promachos | Athena Promachos | Avramidoum | CC Attribution | https://sketchfab.com/3d-models/athena-promachos-5e758cdc4898461886b81a8b232dde74 |
-
-
-## Sons
-| Fichier | Source | Auteur | Licence |
-|---|---|---|---|
-| ambient.mp3 | (à compléter) | | |
-| steps.mp3 | (à compléter) | | |
-| whoosh.mp3 | (à compléter) | | |
-| panel.mp3 | (à compléter) | | |
-| dance.mp3 | (à compléter) | | |
-| momie-hello.mp3 | Enregistrement équipe | | |
-| *-narration (momie, vase, masque, epee, sarcophage).mp3 | Enregistrement équipe / synthèse vocale | | |
