@@ -22,24 +22,6 @@ Prérequis : Node.js 20 ou plus.
 | Pause / reprendre | Échap / clic dans la scène |
 | Easter egg | Fiche de la momie : 3 clics rapides sur elle |
 
-## Structure
-```
-public/artifacts.json   contrat partagé (objets, textes, sons)
-public/models/          modèles GLB (membre B)
-public/audio/           sons et narrations
-src/scene/              salle, lumières, navigation, caméra (membre A)
-src/objects/            gags et animations (membre B)
-src/viewer/             vue artefact 3D (membre B)
-src/ui/                 interface et audio (membre C)
-```
-
-## Ajouter un objet
-1. Déposer le `.glb` dans `public/models/`.
-2. Ajouter une entrée dans `public/artifacts.json` (id, model, position, textes, audio).
-3. Déposer la narration dans `public/audio/`.
-
-## Événements (window)
-`museum:enter` · `artifact:select` (detail = artefact) · `artifact:close` · `mummy:wave` · `mummy:dance`
 
 ## Crédits
 Voir [CREDITS.md](CREDITS.md).
