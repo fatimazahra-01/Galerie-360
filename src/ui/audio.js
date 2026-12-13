@@ -21,7 +21,7 @@ export class AudioManager {
 
     this.ambient = new Howl({
       src: ['/audio/ambient.mp3'], loop: true, volume: 0,
-      onloaderror: warn('ambient.mp3')
+      onloaderror: warn('ambbient.mp3')
     });
     this.steps = new Howl({
       src: ['/audio/steps.mp3'], loop: true, volume: 0.5,
@@ -66,6 +66,9 @@ export class AudioManager {
       voice = new Howl({ src: [src], volume: 1, onloaderror: warn(src) });
       this.voices.set(src, voice);
     }
+    // une seule voix à la fois : on coupe la précédente
+    if (this.currentVoice && this.currentVoice !== voice) this.currentVoice.stop();
+    this.currentVoice = voice;
     if (!voice.playing()) voice.play(); // pas de relance tant qu'elle parle
   }
 

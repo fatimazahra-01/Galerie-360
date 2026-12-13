@@ -100,8 +100,8 @@ export class World {
     if (!(this.scene.fog instanceof THREE.FogExp2)) this.scene.fog = new THREE.FogExp2(T.fog.color, T.fog.density);
     gsap.to(this.scene.fog, { density: T.fog.density, duration: 1.2 });
     this.scene.fog.color.set(T.fog.color); this.scene.background = new THREE.Color(T.fog.color);
-    this.rig.set({ ambientColor: T.ambient, ambientIntensity: T.ambientI * (this._dawnIn ? 2 : 1), skyColor: T.ambient, groundColor: 0x120e0c, hemiIntensity: 0.18 });
-    if (this.renderer) this.renderer.toneMappingExposure = 1.0;
+    this.rig.set({ ambientColor: T.ambient, ambientIntensity: T.ambientI * 1.6* (this._dawnIn ? 2 : 1), skyColor: T.ambient, groundColor: 0x120e0c, hemiIntensity: 0.35 });
+    if (this.renderer) this.renderer.toneMappingExposure = 1.25;
   }
 
   _setIndoor(v) {

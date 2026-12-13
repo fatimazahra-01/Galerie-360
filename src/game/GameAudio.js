@@ -40,13 +40,21 @@ export class GameAudio {
 
   play(n) { this.sfx[n]?.play(); }
 
-  /** Voix d'un gardien (une seule à la fois). Fichier absent = ignoré. */
-  voice(src) {
-    this.stopVoice();
-    if (!src) return;
+  /** Charge une voix à l'avance (pour connaître sa durée). */
+  _howl(src) {
     let h = this.voices.get(src);
     if (!h) { h = new Howl({ src: [src], volume: 1, onloaderror: quiet }); this.voices.set(src, h); }
+    return h;
+  }
+  preload(src) { if (src) this._howl(src); }
+
+  /** Voix d'un gardien (une seule à la fois). Renvoie la durée en ms (0 si le fichier n'existe pas). */
+  voice(src) {
+    this.stopVoice();
+    if (!src) return 0;
+    const h = this._howl(src);
     this.voiceNow = h; h.play();
+    return h.state() === 'loaded' ? h.duration() * 1000 : 0;
   }
   stopVoice() { this.voiceNow?.stop(); this.voiceNow = null; }
 

@@ -16,6 +16,7 @@ export const GUARDIANS = {
     model: '/models/guardians/athena.glb',
     size: 2.4,
     y: 0.5,
+    tiltX: 0.2,
     collider: false,
     frontYaw: 0, // socle de 0,5 m déjà posé par Floor.js
     light: 0xbcd2ff
@@ -95,7 +96,7 @@ export class GuardianManager {
       a.update(dt, _cam, t);
       if (Math.abs(_cam.y - a.floor.eyeY) > 3) continue;
 
-      const reach = a.cfg.approachDist ?? 3;
+      const reach = a.cfg.approachDist ?? 2;
       if (a.dist < reach) {
         this.current = a;
         if (!a.solved && !a.engaged) {
